@@ -196,27 +196,27 @@ $$
 
 Using a 50% free-vortex and 50% forced-vortex split at the mean radius $r_m$, and imposing continuity ($Q = 95.0\text{ m}^3/\text{h}$) together with the target mass-averaged total pressure rise ($\overline{\Delta P_0} = 9.69\text{ Pa}$), the vortex constants are $a = 0.02066\text{ m}^2/\text{s}$ and $b = 9.78\text{ s}^{-1}$.
 
-The blade is discretized into **7 radial stations** from hub ($25.00\text{ mm}$) to tip ($60.00\text{ mm}$) for 3D CAD modeling. At each station, the profile is sized for a constant lift coefficient **$C_L = 0.85$** (within the recommended $0.8\text{–}0.9$ range) with $C_D = 0.02$ and $Z = 8$ blades. Because $c_{x2}(r)$ varies along the span, the local cascade calculations use the mean axial velocity through the rotor, $c_{xm} = \frac{1}{2}(c_{x1} + c_{x2})$, and the exact 3D relative velocities ($w_1$, $w_2$, $w_\infty$):
+The blade is discretized into **7 radial stations** from hub ($25.00\text{ mm}$) to tip ($60.00\text{ mm}$) for 3D CAD modeling, with $C_D = 0.02$ and $Z = 8$ blades. Rather than imposing a constant lift coefficient across the span—which would produce overly narrow outer chords ($l \approx 8.5\text{ mm}$) and push $s/l$ up to $5.57$ at the tip—we prescribe a **linearly decreasing spanwise lift distribution from $C_L = 0.85$ at the hub to $C_L = 0.30$ at the tip**. This matches commercial PC fan design practice: unloading the high-speed tip region widens the outer chord for mechanical stiffness, increases the local chord Reynolds number, lowers tip noise and stall risk, and keeps the solidity closer to Howell's calibration range. Because $c_{x2}(r)$ varies along the span, the local cascade calculations use the mean axial velocity through the rotor, $c_{xm} = \frac{1}{2}(c_{x1} + c_{x2})$, and the exact 3D relative velocities ($w_1$, $w_2$, $w_\infty$):
 
 $$
-C_L = 2\left(\frac{s}{l}\right)\frac{c_{\theta 2}}{w_\infty} - C_D\tan\beta_\infty \qquad ; \qquad DF = \left(1 - \frac{w_2}{w_1}\right) + \frac{1}{2}\left(\frac{s}{l}\right)\frac{c_{\theta 2}}{w_1}
+C_L(r) = 2\left(\frac{s}{l}\right)\frac{c_{\theta 2}}{w_\infty} - C_D\tan\beta_\infty \qquad ; \qquad DF = \left(1 - \frac{w_2}{w_1}\right) + \frac{1}{2}\left(\frac{s}{l}\right)\frac{c_{\theta 2}}{w_1}
 $$
 
-| $r$ [mm] | $U$ [m/s] | $c_{x2}$ [m/s] | $c_{\theta 2}$ [m/s] | $\Delta P_0$ [Pa] | $\beta_1$ [°] | $\beta_2$ [°] | $s/l$ | $DF$ | $l$ [mm] | $\theta$ [°] | $\delta^*$ [°] | $\xi$ [°] |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 25.00 | 4.71 | 1.87 | 1.07 | 6.06 | 63.55 | 57.23 | 1.98 | 0.448 | 9.91 | 12.27 | 5.95 | 57.41 |
-| 30.83 | 5.81 | 2.11 | 0.97 | 6.78 | 67.01 | 63.00 | 2.70 | 0.386 | 8.98 | 9.65 | 5.64 | 62.18 |
-| 36.67 | 6.91 | 2.38 | 0.92 | 7.65 | 69.36 | 66.50 | 3.39 | 0.346 | 8.49 | 8.61 | 5.76 | 65.05 |
-| 42.50 | 8.01 | 2.68 | 0.90 | 8.67 | 71.04 | 68.84 | 4.04 | 0.320 | 8.27 | 8.43 | 6.23 | 66.83 |
-| 48.33 | 9.11 | 2.99 | 0.90 | 9.84 | 72.31 | 70.51 | 4.62 | 0.302 | 8.23 | 8.87 | 7.07 | 67.88 |
-| 54.17 | 10.21 | 3.31 | 0.91 | 11.16 | 73.29 | 71.76 | 5.13 | 0.289 | 8.30 | 9.93 | 8.40 | 68.33 |
-| 60.00 | 11.31 | 3.63 | 0.93 | 12.64 | 74.08 | 72.73 | 5.57 | 0.279 | 8.46 | 11.84 | 10.50 | 68.16 |
+| $r$ [mm] | $U$ [m/s] | $c_{x2}$ [m/s] | $c_{\theta 2}$ [m/s] | $\Delta P_0$ [Pa] | $\beta_1$ [°] | $\beta_2$ [°] | $C_L$ | $s/l$ | $DF$ | $l$ [mm] | $\theta$ [°] | $\delta^*$ [°] | $\xi$ [°] |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 25.00 | 4.71 | 1.87 | 1.07 | 6.06 | 63.55 | 57.23 | 0.85 | 1.98 | 0.448 | 9.91 | 12.27 | 5.95 | 57.41 |
+| 30.83 | 5.81 | 2.11 | 0.97 | 6.78 | 67.01 | 63.00 | 0.76 | 2.42 | 0.365 | 10.00 | 8.98 | 4.97 | 62.52 |
+| 36.67 | 6.91 | 2.38 | 0.92 | 7.65 | 69.36 | 66.50 | 0.67 | 2.70 | 0.303 | 10.66 | 7.07 | 4.22 | 65.82 |
+| 42.50 | 8.01 | 2.68 | 0.90 | 8.67 | 71.04 | 68.84 | 0.57 | 2.81 | 0.255 | 11.88 | 5.74 | 3.54 | 68.17 |
+| 48.33 | 9.11 | 2.99 | 0.90 | 9.84 | 72.31 | 70.51 | 0.48 | 2.75 | 0.214 | 13.78 | 4.68 | 2.88 | 69.97 |
+| 54.17 | 10.21 | 3.31 | 0.91 | 11.16 | 73.29 | 71.76 | 0.39 | 2.55 | 0.178 | 16.65 | 3.80 | 2.27 | 71.39 |
+| 60.00 | 11.31 | 3.63 | 0.93 | 12.64 | 74.08 | 72.73 | 0.30 | 2.23 | 0.146 | 21.12 | 3.07 | 1.72 | 72.54 |
 
 **Analysis of the 3D Design:**
 
-- **Diffusion Factor and Lift:** The Diffusion Factor stays strictly below $0.50$ along the full blade span, decreasing from $DF = 0.448$ at the hub to $0.279$ at the tip, while $C_L$ is kept constant at $0.85$.
-- **Flow Distribution and Blade Twist:** Thanks to the forced-vortex term, the local pressure rise increases smoothly from $6.06\text{ Pa}$ at the hub to $12.64\text{ Pa}$ at the tip (giving a mass-averaged $\overline{\Delta P_0} = 9.69\text{ Pa}$), and the downstream axial velocity rises from $1.87\text{ m/s}$ to $3.63\text{ m/s}$. The blade twists smoothly from $\xi = 57.41^\circ$ at the hub to $68.16^\circ$ at the tip, remaining consistent with the 2D mean-line result around $r_m = 45.96\text{ mm}$.
-- **Limits and Manufacturing Considerations:** As in the 2D cascade analysis, the pitch-to-chord ratio ($s/l \in [1.98,\, 5.57]$) remains above Howell's $[0.5,\, 1.5]$ validity range, making the deviation estimates uncertain especially near the tip. In addition, fixing $C_L = 0.85$ at this low pressure rise produces narrow chords ($8.23\text{ to }9.91\text{ mm}$). If stronger mechanical stiffness is required for manufacturing or CAD prototyping, reducing $C_L$ would increase the chord length and bring $s/l$ closer to Howell's calibrated range.
+- **Flared Blade Geometry and Manufacturability:** Reducing $C_L(r)$ linearly toward the tip produces a smooth, flared blade planform whose chord grows monotonically from $9.91\text{ mm}$ at the hub to $21.12\text{ mm}$ at the tip. The axial projection $l\cos\xi$ stays between $4.37\text{ mm}$ and $6.34\text{ mm}$, fitting comfortably inside the $25\text{ mm}$ fan shroud while raising the tip chord Reynolds number to $Re_c \approx 1.59 \times 10^4$.
+- **Aerodynamic Loading and Twist:** The Diffusion Factor remains strictly below $0.50$ everywhere along the span—dropping from $DF = 0.448$ at the hub to $0.146$ at the tip—which provides a large stall margin in the outer sections. The camber angle decreases smoothly from $\theta = 12.27^\circ$ at the root to $3.07^\circ$ at the tip, while the stagger angle increases monotonically from $\xi = 57.41^\circ$ to $72.54^\circ$.
+- **Improved Solidity and Howell Validity:** Unloading the tip significantly lowers the pitch-to-chord ratio to $s/l \in [1.98,\, 2.81]$ (compared to $5.57$ with a constant $C_L = 0.85$), reducing the predicted tip deviation to a more realistic $\delta^* = 1.72^\circ$. Although $s/l$ still slightly exceeds Howell's $[0.5,\, 1.5]$ calibration range, the extrapolation uncertainty is strongly reduced and will be validated in the 3D CFD simulations.
 
 ### 5.3 Direct Verification and Off-Design Performance
 
