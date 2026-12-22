@@ -21,7 +21,7 @@ The nominal operating point is calibrated from a benchmark of commercial fans, s
 | Air Density at 20 °C | $\rho$ | 1.2 | kg/m³ |
 | Air Dynamic Viscosity | $\mu$ | $1.8 \times 10^{-5}$ | Pa·s |
 
-The target total pressure rise is given by $\Delta P_0 = \Delta P_{\text{stat}} + \frac{1}{2}\rho c_x^2$. From the Noctua NF-A12x25 characteristic curve at $Q = 95\text{ m}^3/\text{h}$, the static pressure rise is $\Delta P_{\text{stat}} = 0.5\text{ mmH}_2\text{O} = 0.5 \times 9.80665 = 4.903\text{ Pa}$. With a mean axial velocity of $c_x = 2.82\text{ m/s}$, the dynamic pressure is $P_{\text{dyn}} = \frac{1}{2}\rho c_x^2 = 4.783\text{ Pa}$, giving $\Delta P_0 = 4.903 + 4.783 = 9.686 \approx 9.69\text{ Pa}$.
+The target total pressure rise is given by $\Delta P_0 = \Delta P_{\text{stat}} + \frac{1}{2}\rho c_x^2$. From the Noctua NF-A12x25 characteristic curve at $Q = 95\text{ m}^3/\text{h}$, the static pressure rise is $\Delta P_{\text{stat}}$ = $0.5\text{ mmH}_2\text{O}$ = $0.5 \times 9.80665$ = $4.903\text{ Pa}$. With a mean axial velocity of _$c_x = 2.82\text{ m/s}$, the dynamic pressure is _$P_{\text{dyn}}$ = $\frac{1}{2}\rho c_x^2$ = $4.783\text{ Pa}$, giving $\Delta P_0$ = $4.903 + 4.783$ = $9.686 \approx 9.69\text{ Pa}$.
 
 ![Noctua fan](<Release_01_Images/noctua fan.png>)
 
